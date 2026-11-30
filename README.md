@@ -26,6 +26,16 @@ hand-written CSS. Zero runtime dependencies.
   (gain + lowpass + reverb send follow). Per-stem 3-band EQ, mute/solo, collision
   detection with Low-End Rumble / Mid-Range Masking labels, auto-scatter,
   priority-based auto-masking, four spatial presets. Stereo only.
+- **Statistical Catalog Sampler** — five statistical sampling procedures
+  (random, stratified, cluster, systematic, convenience) draw a selection from
+  a catalog of audio items, and the selection plays back as a granular cloud
+  (Hann-windowed grains with size, density, spray, and rate controls). All
+  random draws run from a seeded PRNG, so a method, a seed, and a catalog
+  always produce the same selection; the panel readout states what the
+  procedure did and verifies the recorded selection against a fresh
+  recomputation. A selection can be re-sampled once (selection over
+  selections). The catalog is whatever the user loads, plus a small
+  demonstration set synthesized in code: no audio files ship with the Studio.
 - **Sequencer** — 16-step, 25 ms lookahead timer, absolute-time scheduling, demo
   patterns for bass / drums / melody / chords / full mix, paired note-on/note-off
   for every sequenced note, and an honest scheduler-cost readout measured from real
@@ -54,6 +64,9 @@ hand-written CSS. Zero runtime dependencies.
   zero-phase.
 - No AI / neural / quantum labels; the chaotic modulator is a documented
   deterministic logistic map.
+- The sampler's randomness is a seeded PRNG (mulberry32), documented as such;
+  its selections are reproducible and verifiable, never described as learned
+  or intelligent.
 - The performance meter reports measured callback cost, not a benchmark claim.
 
 ## Develop
@@ -70,11 +83,13 @@ npm run preview  # serve the production build
 
 ```
 src/
-  audio/        # engine, tuning, midi, marxophone, eight08, mixer, dsp, sequencer
-  ui/           # keybed, panel808, mixerview, panels (transport + MIDI/export)
+  audio/        # engine, tuning, midi, marxophone, eight08, mixer, dsp, sequencer,
+                # catalog, sampling, grains
+  ui/           # keybed, panel808, mixerview, panels (transport + MIDI/export),
+                # panelsampler
   visuals.ts    # analyser-reactive visual field (pure helpers + renderer)
   main.ts       # bootstrap: audio init on user gesture, tab wiring
-tests/          # 116 vitest tests covering the audio/logic layer
+tests/          # 151 vitest tests covering the audio/logic layer
 ```
 
 The UI layer imports only from `src/audio/*` and `src/visuals.ts`.
