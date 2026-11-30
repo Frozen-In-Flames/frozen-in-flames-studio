@@ -493,6 +493,8 @@ canvas.frame {
 canvas.tall { aspect-ratio: 16 / 9; }
 canvas[data-k="field"] { touch-action: none; cursor: crosshair; }
 canvas.vector-pad { touch-action: none; cursor: crosshair; max-width: 560px; }
+canvas.wave-field { touch-action: none; cursor: crosshair; max-width: 560px; }
+canvas.wave-pad { touch-action: none; cursor: crosshair; max-width: 560px; }
 .keybed.short { height: 130px; }
 
 /* ---------- Mixer ---------- */

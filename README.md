@@ -51,6 +51,23 @@ hand-written CSS. Zero runtime dependencies.
   configurations ship in code. The evolving modulation is the
   deterministic trajectory: there is no neural component and no learning
   anywhere in the instrument.
+- **Wave Grid** — a suite of two parts. The Finite-Difference Wave Grid
+  simulates the acoustic wave equation on a 2D grid of pressure cells
+  (default 96 × 96) with the standard FDTD leapfrog update; the Courant
+  number is clamped to just under the 2D stability limit (sqrt(1/2)),
+  and a request above the limit is clamped and reported, never honoured.
+  Boundaries are reflective or absorbing (a three-ring damping sponge).
+  Strikes (a pressure impulse, a tone burst, or a demonstration stem
+  routed in) excite the field, and movable probes read the pressure at
+  their cells: the probe signals are the audio, rendered offline at a
+  stated simulation rate of 11025 steps per second, with each probe's
+  measured onset and peak reported in the panel. The First-Order
+  Ambisonic Panner encodes a mono voice to the four first-order SN3D
+  channels (W, X, Y, Z) from a direction and decodes to stereo (virtual
+  cardioid pair at ±30°) or to a generic headphone decode (cardioid
+  pair at ±65°, fixed interaural time difference and shelf). First
+  order only; there is no neural component, no differentiability, and
+  nothing is trained anywhere in the suite.
 - **Sequencer** — 16-step, 25 ms lookahead timer, absolute-time scheduling, demo
   patterns for bass / drums / melody / chords / full mix, paired note-on/note-off
   for every sequenced note, and an honest scheduler-cost readout measured from real
@@ -72,7 +89,12 @@ hand-written CSS. Zero runtime dependencies.
 
 ## Honest engineering notes
 
-- Stereo only. No HRTF, binaural, Atmos, surround, or ambisonics anywhere.
+- Stereo output only. The one spatial-encoding exception is the Wave
+  Grid suite's first-order ambisonic panner, which encodes to four
+  first-order channels and decodes straight back to stereo (or to its
+  generic headphone decode). No HRTF, no SOFA data, no binaural
+  renderer, no Atmos, no surround, and no higher-order ambisonics
+  anywhere.
 - The multi-tap delay is a feedforward tapped delay line — it is not called a
   feedback delay network.
 - The resonator is a parallel bandpass bus of causal BiquadFilters — never
@@ -86,6 +108,13 @@ hand-written CSS. Zero runtime dependencies.
   validated routing table, never described as neural or learned; its LFO is
   control-rate (evaluated on a 25 ms tick), and its oscillators are native
   Web Audio nodes, with no polyBLEP or pulse-width claim.
+- The wave grid is a plain finite-difference simulation: no
+  differentiability, no gradient machinery, no training loop. Its
+  Courant clamp sits a hair under the stability limit because exactly
+  at the limit the checkerboard mode is marginally unstable. The
+  ambisonic panner is first order (four channels) and is named first
+  order everywhere; its headphone decode is a stated generic decode
+  (fixed ITD and shelf constants), never an HRTF render.
 - The performance meter reports measured callback cost, not a benchmark claim.
 
 ## Develop
@@ -103,12 +132,12 @@ npm run preview  # serve the production build
 ```
 src/
   audio/        # engine, tuning, midi, marxophone, eight08, mixer, dsp, sequencer,
-                # catalog, sampling, grains, vectorsynth
+                # catalog, sampling, grains, vectorsynth, wavegrid, ambisonics
   ui/           # keybed, panel808, mixerview, panels (transport + MIDI/export),
-                # panelsampler, panelvector
+                # panelsampler, panelvector, panelwave
   visuals.ts    # analyser-reactive visual field (pure helpers + renderer)
   main.ts       # bootstrap: audio init on user gesture, tab wiring
-tests/          # 197 vitest tests covering the audio/logic layer
+tests/          # 221 vitest tests covering the audio/logic layer
 ```
 
 The UI layer imports only from `src/audio/*` and `src/visuals.ts`.
