@@ -17,6 +17,7 @@ import { build808Panel } from './ui/panel808.js';
 import { buildMixerView } from './ui/mixerview.js';
 import { buildTransport, buildMidiPanel } from './ui/panels.js';
 import { buildSamplerPanel } from './ui/panelsampler.js';
+import { buildVectorPanel } from './ui/panelvector.js';
 
 function el<T extends HTMLElement>(id: string): T {
   const e = document.getElementById(id);
@@ -77,6 +78,7 @@ async function boot(): Promise<void> {
   build808Panel(el('panel-808'), kitBass);
   buildMidiPanel(el('panel-midi'), { marx, getBpm: () => bpmState.value });
   buildSamplerPanel(el('panel-sampler'), { host: subHost(stemInput('fx')) });
+  buildVectorPanel(el('panel-vector'), { host: subHost(stemInput('melody')) });
 
   // --- visuals ---
   const renderer = new FrozenFlamesRenderer(el<HTMLCanvasElement>('visuals'));

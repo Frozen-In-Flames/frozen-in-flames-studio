@@ -36,6 +36,21 @@ hand-written CSS. Zero runtime dependencies.
   recomputation. A selection can be re-sampled once (selection over
   selections). The catalog is whatever the user loads, plus a small
   demonstration set synthesized in code: no audio files ship with the Studio.
+- **Vector Plane Synthesizer** — vector synthesis: four oscillators (one per
+  corner of a 2D plane, each with its own waveform and detune) mixed by
+  bilinear interpolation of a plane position, so the four corner gains sum
+  to 1 at every position. Each note travels a deterministic trajectory
+  across the plane (the vector envelope), with per-voice ADSR amplitude
+  and filter envelopes, one resonant lowpass per voice, a control-rate
+  LFO, four velocity curves (linear, exponential, logarithmic, fixed-step),
+  and a data-driven modulation routing table (vector envelope, LFO,
+  velocity, key tracking → plane X, plane Y, filter cutoff, amplitude)
+  that is validated before use. 12-voice pool with release-priority
+  stealing, the Studio tuning systems, and a live XY pad that displays
+  the position the engine is using and accepts drags. Three built-in
+  configurations ship in code. The evolving modulation is the
+  deterministic trajectory: there is no neural component and no learning
+  anywhere in the instrument.
 - **Sequencer** — 16-step, 25 ms lookahead timer, absolute-time scheduling, demo
   patterns for bass / drums / melody / chords / full mix, paired note-on/note-off
   for every sequenced note, and an honest scheduler-cost readout measured from real
@@ -67,6 +82,10 @@ hand-written CSS. Zero runtime dependencies.
 - The sampler's randomness is a seeded PRNG (mulberry32), documented as such;
   its selections are reproducible and verifiable, never described as learned
   or intelligent.
+- The vector synthesizer's modulation is a deterministic trajectory plus a
+  validated routing table, never described as neural or learned; its LFO is
+  control-rate (evaluated on a 25 ms tick), and its oscillators are native
+  Web Audio nodes, with no polyBLEP or pulse-width claim.
 - The performance meter reports measured callback cost, not a benchmark claim.
 
 ## Develop
@@ -84,12 +103,12 @@ npm run preview  # serve the production build
 ```
 src/
   audio/        # engine, tuning, midi, marxophone, eight08, mixer, dsp, sequencer,
-                # catalog, sampling, grains
+                # catalog, sampling, grains, vectorsynth
   ui/           # keybed, panel808, mixerview, panels (transport + MIDI/export),
-                # panelsampler
+                # panelsampler, panelvector
   visuals.ts    # analyser-reactive visual field (pure helpers + renderer)
   main.ts       # bootstrap: audio init on user gesture, tab wiring
-tests/          # 151 vitest tests covering the audio/logic layer
+tests/          # 197 vitest tests covering the audio/logic layer
 ```
 
 The UI layer imports only from `src/audio/*` and `src/visuals.ts`.
