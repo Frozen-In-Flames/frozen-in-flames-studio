@@ -294,7 +294,7 @@ export function buildVectorPanel(
     const pct = (v: number): string => `${Math.round(v * 100)}%`;
     const sum = gains.a + gains.b + gains.c + gains.d;
     q('readout').textContent =
-      `Position x ${pos.x.toFixed(2)} · y ${pos.y.toFixed(2)} — gains ` +
+      `Position x ${pos.x.toFixed(2)} · y ${pos.y.toFixed(2)} · gains ` +
       `A ${pct(gains.a)} · B ${pct(gains.b)} · C ${pct(gains.c)} · D ${pct(gains.d)} ` +
       `(sum ${(sum * 100).toFixed(0)}%) · ${engine.activeVoiceCount} voice${
         engine.activeVoiceCount === 1 ? '' : 's'
