@@ -1,6 +1,6 @@
 # Frozen In Flames Studio
 
-**Frozen In Flames — Lucid Triangulation Records** · © 2026 Aries Hilton · Apache-2.0
+**Frozen In Flames, Lucid Triangulation Records** · © 2026 Aries Hilton · Apache-2.0
 
 ## Live demonstration
 
@@ -12,21 +12,21 @@ hand-written CSS. Zero runtime dependencies.
 
 ## What it does
 
-- **Marxophone** — hammer-strike additive voice (saw fundamental + 2.001× triangle
+- **Marxophone**: hammer-strike additive voice (saw fundamental + 2.001× triangle
   shimmer + 3.98× chime), 15 ms filtered-noise hammer transient, body lowpass sweep,
   tube waveshaper, exponential decay, optional spring-hammer bounce retrigger,
   16-voice pool with release-priority stealing. Tunings: 12/19/24/31 EDO, 5-limit
   just intonation, Pythagorean, cents offset.
-- **808 Studio** — sine sub-bass with pitch envelope, click transient, saturation,
+- **808 Studio**: sine sub-bass with pitch envelope, click transient, saturation,
   24 dB/oct lowpass, 16-step sweep from a start cutoff (20–200 Hz) up to 1200 Hz over
   4 bars, plus kick / snare / hat synthesis and a chaotic-modulation helper.
   The sub-bass chain runs through a 90 Hz Linkwitz-Riley crossover (lows summed
   to mono, highs stereo) with kick-triggered sidechain ducking.
-- **Spatial mixer** — draggable stereo stem field. X = pan, Z = distance
+- **Spatial mixer**: draggable stereo stem field. X = pan, Z = distance
   (gain + lowpass + reverb send follow). Per-stem 3-band EQ, mute/solo, collision
   detection with Low-End Rumble / Mid-Range Masking labels, auto-scatter,
   priority-based auto-masking, four spatial presets. Stereo only.
-- **Statistical Catalog Sampler** — five statistical sampling procedures
+- **Statistical Catalog Sampler**: five statistical sampling procedures
   (random, stratified, cluster, systematic, convenience) draw a selection from
   a catalog of audio items, and the selection plays back as a granular cloud
   (Hann-windowed grains with size, density, spray, and rate controls). All
@@ -36,7 +36,7 @@ hand-written CSS. Zero runtime dependencies.
   recomputation. A selection can be re-sampled once (selection over
   selections). The catalog is whatever the user loads, plus a small
   demonstration set synthesized in code: no audio files ship with the Studio.
-- **Vector Plane Synthesizer** — vector synthesis: four oscillators (one per
+- **Vector Plane Synthesizer**: vector synthesis: four oscillators (one per
   corner of a 2D plane, each with its own waveform and detune) mixed by
   bilinear interpolation of a plane position, so the four corner gains sum
   to 1 at every position. Each note travels a deterministic trajectory
@@ -51,7 +51,7 @@ hand-written CSS. Zero runtime dependencies.
   configurations ship in code. The evolving modulation is the
   deterministic trajectory: there is no neural component and no learning
   anywhere in the instrument.
-- **Wave Grid** — a suite of two parts. The Finite-Difference Wave Grid
+- **Wave Grid**: a suite of two parts. The Finite-Difference Wave Grid
   simulates the acoustic wave equation on a 2D grid of pressure cells
   (default 96 × 96) with the standard FDTD leapfrog update; the Courant
   number is clamped to just under the 2D stability limit (sqrt(1/2)),
@@ -68,23 +68,23 @@ hand-written CSS. Zero runtime dependencies.
   pair at ±65°, fixed interaural time difference and shelf). First
   order only; there is no neural component, no differentiability, and
   nothing is trained anywhere in the suite.
-- **Sequencer** — 16-step, 25 ms lookahead timer, absolute-time scheduling, demo
+- **Sequencer**: 16-step, 25 ms lookahead timer, absolute-time scheduling, demo
   patterns for bass / drums / melody / chords / full mix, paired note-on/note-off
   for every sequenced note, and an honest scheduler-cost readout measured from real
   callback timings.
-- **MIDI** — import Standard MIDI Files (Type 0/1, running status, tempo maps) and
+- **MIDI**: import Standard MIDI Files (Type 0/1, running status, tempo maps) and
   play them through the marxophone; export the 808 sweep as real MIDI
   (CC74 automation) or a demo bass line.
-- **Contract bundle export** — alongside the default format 0 export, the
+- **Contract bundle export**: alongside the default format 0 export, the
   Studio can export a fif-smf-1 contract bundle (`exportContractBundle` in
   `src/audio/midi.ts`): a format 1 file with a dedicated conductor track
   named "Tempo" carrying the tempo map (0x51) and time signature (0x58)
   at tick 0, one named track per part, drums on channel index 9, and a
   `sidecar.json` manifest (contract id, tempo map, meter, provenance,
   and `ears_report`, null when no fif-ears report was run).
-- **Export** — render the full-mix demo offline faster than real time and download
+- **Export**: render the full-mix demo offline faster than real time and download
   a 32-bit float WAV (peak-normalized with a silence guard).
-- **Visual field** — procedural bilateral-mirror field with RGB channel
+- **Visual field**: procedural bilateral-mirror field with RGB channel
   displacement, intensity driven by the live analyser. Canvas 2D.
 
 ## Honest engineering notes
@@ -95,9 +95,9 @@ hand-written CSS. Zero runtime dependencies.
   generic headphone decode). No HRTF, no SOFA data, no binaural
   renderer, no Atmos, no surround, and no higher-order ambisonics
   anywhere.
-- The multi-tap delay is a feedforward tapped delay line — it is not called a
+- The multi-tap delay is a feedforward tapped delay line. It is not called a
   feedback delay network.
-- The resonator is a parallel bandpass bus of causal BiquadFilters — never
+- The resonator is a parallel bandpass bus of causal BiquadFilters. Never
   zero-phase.
 - No AI / neural / quantum labels; the chaotic modulator is a documented
   deterministic logistic map.
